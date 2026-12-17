@@ -14,4 +14,4 @@ Why: The zte repo is running code, and the stalls are money. The lay article nee
 
 How: `/implementation`. The article is linked from home.
 
-Hash: pending this commit.
+Hash: 837e7b9.

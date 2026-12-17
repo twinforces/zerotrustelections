@@ -208,7 +208,7 @@ Why: The software is running in the zte repo. The design site still talked as if
 
 How: Built steps, what it cost, and what is stalled for money, from the 16 December implementation note. The home intro links the article.
 
-Hash: pending this commit.
+Hash: 837e7b9.
 
 
 
