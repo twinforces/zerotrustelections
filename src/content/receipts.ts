@@ -43,6 +43,24 @@ export const receipts: ReceiptGroup[] = [
           "The button uses the grok.com/?q= form. The query tells Grok to fetch revision 80a0c45aed80cb6f2f5e62c7c6c350a2c52cfcd2, not the unpinned raw URL. A change on the website does not change the session. A later gist edit does not either, until this pin is moved.",
       },
       {
+        id: "impl-note",
+        claim: "The running code, and what is stalled for lack of money, follows the ZTE implementation note.",
+        appears: "Implementation.",
+        source: "twinforces.github.io/zte/implementation.html",
+        href: "https://twinforces.github.io/zte/implementation.html",
+        supports:
+          "Read 16 December 2026. Four weeks of software: registration through ballot processing, MIT, public offer at zero-trust-elections.grok.me, code at github.com/twinforces/zte. Apple, Google, an optional cloud bill, and county hardware and people are the money stalls. Phone apps and PIV verification are unpaid time. A legislature, a mulligan, and a single office that owns the door cannot be bought. The $20M product path was refused.",
+      },
+      {
+        id: "gringotts",
+        claim: "The landing intro is the Gringotts post, and it points at the lay article.",
+        appears: "Home.",
+        source: "@GrumpyTechBro, 23 November 2026",
+        href: "https://x.com/GrumpyTechBro/status/2124923588038058204",
+        supports:
+          "The post says elections should not run on faith, and that the goblins write it in ink, never erase, only append. The article it points at is https://x.com/i/article/2124662040979537920.",
+      },
+      {
         id: "session",
         claim: "Some wording on the site is stricter than the gist, because it was specified in the build, not in Elections.md.",
         appears: "Counting (emoji, canary, Fake Dan Sullivan) and Red Team (DETECTED versus one of three signals).",

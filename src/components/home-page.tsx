@@ -81,6 +81,30 @@ export function HomePage() {
           <p className="mt-5 max-w-2xl font-serif text-xl text-teal text-balance sm:text-2xl">
             Sunlight is the best disinfectant. Perfect is the enemy of the good.
           </p>
+          <div className="mt-8 max-w-2xl border border-line bg-panel px-5 py-5">
+            <p className="font-serif text-2xl leading-snug text-ink text-balance">
+              Gringotts goblins understood election security better than most states do.
+            </p>
+            <p className="mt-3 text-pretty text-muted">
+              The Ministry and a security team share one job: hide the fact that we are one rogue wizard away
+              from dystopia. Hundreds of new holes a day. Nobody reads them all. We run on faith. Elections
+              run on that same faith. They should not. The goblins solved it ages ago. Write it in ink. Never
+              erase. Only append.
+            </p>
+            <p className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+              <a
+                className="prose-link"
+                href="https://x.com/i/article/2124662040979537920"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                The article, for everyone else
+              </a>
+              <Link className="prose-link" to="/implementation">
+                What is already running
+              </Link>
+            </p>
+          </div>
           <p className="mt-6 max-w-2xl text-pretty text-lg text-ink">
             If you are one of the people below, you already have a job to do. You cannot do it with a roll and
             a count that only explain themselves after the fact.

@@ -200,5 +200,16 @@ How: Same simplified path. After Count, two piles.
 
 Hash: 295ee80.
 
+## 2026-12-16 implementation
+
+What: Implementation is in the nav. Home opens with the Gringotts post.
+
+Why: The software is running in the zte repo. The design site still talked as if it were only a proposal. The lay article needed a door.
+
+How: Built steps, what it cost, and what is stalled for money, from the 16 December implementation note. The home intro links the article.
+
+Hash: pending this commit.
+
+
 
 

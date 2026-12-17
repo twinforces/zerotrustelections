@@ -8,10 +8,10 @@ Why: The design was one scrolling page, then the two flows needed diagrams. Clai
 
 How: TanStack Start app in this repo. Canonical source log is `src/content/receipts.ts`, rendered at `/receipts`. Profile mark is `public/grumpy.jpg`. Docs stay short on purpose.
 
-What: Captains stay in the count. Test ballots are subtracted.
+What: Implementation is a top-level page. Home leads with the Gringotts intro.
 
-Why: Those are different sheets. The diagram has to show the split.
+Why: The zte repo is running code, and the stalls are money. The lay article needed a link on the landing page.
 
-How: `/hardware#canaries`.
+How: `/implementation`. The article is linked from home.
 
-Hash: 295ee80.
+Hash: pending this commit.

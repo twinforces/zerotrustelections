@@ -14,6 +14,7 @@ import { Route as AttacksRouteImport } from './routes/attacks'
 import { Route as CountingRouteImport } from './routes/counting'
 import { Route as GlossaryRouteImport } from './routes/glossary'
 import { Route as HardwareRouteImport } from './routes/hardware'
+import { Route as ImplementationRouteImport } from './routes/implementation'
 import { Route as ReceiptsRouteImport } from './routes/receipts'
 import { Route as RedTeamRouteImport } from './routes/red-team'
 import { Route as RegistrationRouteImport } from './routes/registration'
@@ -43,6 +44,11 @@ const GlossaryRoute = GlossaryRouteImport.update({
 const HardwareRoute = HardwareRouteImport.update({
   id: '/hardware',
   path: '/hardware',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ImplementationRoute = ImplementationRouteImport.update({
+  id: '/implementation',
+  path: '/implementation',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ReceiptsRoute = ReceiptsRouteImport.update({
@@ -77,6 +83,7 @@ export interface FileRoutesByFullPath {
   '/counting': typeof CountingRoute
   '/glossary': typeof GlossaryRoute
   '/hardware': typeof HardwareRoute
+  '/implementation': typeof ImplementationRoute
   '/receipts': typeof ReceiptsRoute
   '/red-team': typeof RedTeamRoute
   '/registration': typeof RegistrationRoute
@@ -89,6 +96,7 @@ export interface FileRoutesByTo {
   '/counting': typeof CountingRoute
   '/glossary': typeof GlossaryRoute
   '/hardware': typeof HardwareRoute
+  '/implementation': typeof ImplementationRoute
   '/receipts': typeof ReceiptsRoute
   '/red-team': typeof RedTeamRoute
   '/registration': typeof RegistrationRoute
@@ -102,6 +110,7 @@ export interface FileRoutesById {
   '/counting': typeof CountingRoute
   '/glossary': typeof GlossaryRoute
   '/hardware': typeof HardwareRoute
+  '/implementation': typeof ImplementationRoute
   '/receipts': typeof ReceiptsRoute
   '/red-team': typeof RedTeamRoute
   '/registration': typeof RegistrationRoute
@@ -116,6 +125,7 @@ export interface FileRouteTypes {
     | '/counting'
     | '/glossary'
     | '/hardware'
+    | '/implementation'
     | '/receipts'
     | '/red-team'
     | '/registration'
@@ -128,6 +138,7 @@ export interface FileRouteTypes {
     | '/counting'
     | '/glossary'
     | '/hardware'
+    | '/implementation'
     | '/receipts'
     | '/red-team'
     | '/registration'
@@ -140,6 +151,7 @@ export interface FileRouteTypes {
     | '/counting'
     | '/glossary'
     | '/hardware'
+    | '/implementation'
     | '/receipts'
     | '/red-team'
     | '/registration'
@@ -153,6 +165,7 @@ export interface RootRouteChildren {
   CountingRoute: typeof CountingRoute
   GlossaryRoute: typeof GlossaryRoute
   HardwareRoute: typeof HardwareRoute
+  ImplementationRoute: typeof ImplementationRoute
   ReceiptsRoute: typeof ReceiptsRoute
   RedTeamRoute: typeof RedTeamRoute
   RegistrationRoute: typeof RegistrationRoute
@@ -195,6 +208,13 @@ declare module '@tanstack/react-router' {
       path: '/hardware'
       fullPath: '/hardware'
       preLoaderRoute: typeof HardwareRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/implementation': {
+      id: '/implementation'
+      path: '/implementation'
+      fullPath: '/implementation'
+      preLoaderRoute: typeof ImplementationRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/receipts': {
@@ -241,6 +261,7 @@ const rootRouteChildren: RootRouteChildren = {
   CountingRoute: CountingRoute,
   GlossaryRoute: GlossaryRoute,
   HardwareRoute: HardwareRoute,
+  ImplementationRoute: ImplementationRoute,
   ReceiptsRoute: ReceiptsRoute,
   RedTeamRoute: RedTeamRoute,
   RegistrationRoute: RegistrationRoute,

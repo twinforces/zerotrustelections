@@ -1003,6 +1003,50 @@
   margin: 0;
 }
 
+.impl-steps {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.cost-wrap {
+  margin-top: 1.25rem;
+  overflow-x: auto;
+}
+
+.cost-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.cost-table th,
+.cost-table td {
+  text-align: left;
+  vertical-align: top;
+  border-top: 1px solid var(--color-line);
+  padding: 0.8rem 0.75rem 0.8rem 0;
+}
+
+.cost-table thead th {
+  color: var(--color-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.cost-table tbody th {
+  width: 11rem;
+  color: var(--color-ink);
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  .cost-table tbody th {
+    width: 8rem;
+  }
+}
+
 .sheet {
   position: relative;
   max-width: 22rem;
