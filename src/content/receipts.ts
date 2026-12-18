@@ -49,7 +49,7 @@ export const receipts: ReceiptGroup[] = [
         source: "twinforces.github.io/zte/implementation.html",
         href: "https://twinforces.github.io/zte/implementation.html",
         supports:
-          "Reread 17 December 2026. Load-bearing HTTP is Go and Rust. Python is tests or lab. Swift is Simulator stills. Kotlin is not started. Apple Developer and Google Play already exist. The money list is street prices: collator time, AWS spots, an observer box, a Fabric VM, two Epson ES-590W scanners, ten YubiKey 5 FIPS, two YubiHSM 2 FIPS modules, seven Linux PCs, and a max-RAM Mac Studio. A check cannot buy a freeze law, a mulligan, a CAC, or observers. The note cites the July 2026 White House fact sheet for the registration-data claim, and Luca Pacioli (1494) for write a new line instead of erasing one.",
+          "Reread 17 December 2026, then again the same night for the screenshots. Load-bearing HTTP is Go and Rust. Python is tests or lab. Swift is Simulator stills. Kotlin is not started. Apple Developer and Google Play already exist. The money list is street prices: collator time, AWS spots, an observer box, a Fabric VM, two Epson ES-590W scanners, ten YubiKey 5 FIPS, two YubiHSM 2 FIPS modules, seven Linux PCs, and a max-RAM Mac Studio. A check cannot buy a freeze law, a mulligan, a CAC, or observers. The note cites the July 2026 White House fact sheet for the registration-data claim, and Luca Pacioli (1494) for write a new line instead of erasing one. The twelve stills on this page are the note's shots, kept here so the page does not depend on that host.",
       },
       {
         id: "gringotts",

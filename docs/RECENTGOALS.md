@@ -8,10 +8,10 @@ Why: The design was one scrolling page, then the two flows needed diagrams. Clai
 
 How: TanStack Start app in this repo. Canonical source log is `src/content/receipts.ts`, rendered at `/receipts`. Profile mark is `public/grumpy.jpg`. Docs stay short on purpose.
 
-What: Implementation follows the 17 December note.
+What: The implementation screenshots are on the page.
 
-Why: The progress and the price list changed. The old Apple and Google stall was stale.
+Why: The desks and the phone are the progress. Text was not enough.
 
-How: `/implementation`. Built, why you care, what a check can buy.
+How: `/implementation#built`. Our nav. Their pairs.
 
-Hash: f9f67ad.
+Hash: pending this commit.

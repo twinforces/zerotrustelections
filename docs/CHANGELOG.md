@@ -220,6 +220,17 @@ How: Go and Rust carry the HTTP. iOS is Simulator stills. The check table is Dec
 
 Hash: f9f67ad.
 
+## 2026-12-17 shots
+
+What: The implementation screenshots are on the page, in the note's pairs.
+
+Why: The running software is easier to believe when you can see the board, the ACK, the canary, and the letter.
+
+How: Twelve stills under public/impl. Our nav stays. Their figure treatment: white card, rounded, phone beside web, the letter kept narrow.
+
+Hash: pending this commit.
+
+
 
 
 

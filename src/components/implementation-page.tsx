@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { FlowBlock, PageIntro } from "@/components/flow";
 import { CryptoFairy } from "@/components/crypto-fairy";
@@ -91,8 +92,8 @@ const BUILT = [
 ];
 
 const TIME_LEFT = [
-  "Clerk desks are roughed in: register, create, and ballot design. A correction is still remove-plus-add. There is no UpdateVoter. More fields and polish remain.",
-  "The public board is the screenshots we have, or a page on the offer site. Phones still need HTTPS on a name we already own.",
+  "Clerk desks follow NIST on the glass: voter records on register, contests on create, ballot format on design. A correction is still remove-plus-add. There is no UpdateVoter.",
+  "The public board is the screenshots on this page, or a page on the offer site. Phones still need HTTPS on a name we already own.",
   "Point the live services at OpenSearch, Grafana, and Graylog once a sink box exists.",
   "Kotlin is not started. Ship the iOS app. Check real writer keys once they exist. Mail ballots later.",
 ];
@@ -109,7 +110,7 @@ const FUND: [string, string, string][] = [
   ["Ten YubiKey 5 FIPS", "$880-1,200", "Writer tokens, two per seat. A CAC is issued, not sold."],
   ["Hardware CA", "about $1,900", "Two hardware security modules: the key that mints those cards, plus a backup."],
   ["Seven Linux PCs", "$2,950-5,300", "The same seven jobs, on a shelf, plus an 8-port KVM. They will not develop as fast as one Mac Studio."],
-  ["Mac Studio, max RAM", "$22,299-29,799", "512 GB unified memory, soldered. Buy it once. Daily development, and the same box if the fraud or DOT work is picked up."],
+  ["Mac Studio, max RAM", "$22,299-29,799", "M5 Ultra, 512 GB unified, soldered. Buy it once. Daily development, and the same box for White House fraud work or DOT reports if that work is picked up."],
 ];
 
 export function ImplementationPage() {
@@ -163,6 +164,18 @@ export function ImplementationPage() {
         }
       >
         <div className="impl-steps">
+          <ShotRow>
+            <Shot
+              src="/impl/01-public-board.png"
+              alt="Public board: aggregates and name frequencies, no marks"
+              caption="Web public board. Counts and first and last-name frequencies. No roll of names, no marks. A soft-delete shows as removed = 1. The row is not erased."
+            />
+            <Shot
+              src="/impl/ios-public-board.png"
+              alt="iPhone Simulator public board"
+              caption="Same board on the iOS Simulator. SwiftUI. No App Store. Counts and frequencies only."
+            />
+          </ShotRow>
           {BUILT.map((step) => (
             <section key={step.n}>
               <h3 className="font-serif text-2xl font-medium text-ink">{step.n}</h3>
@@ -171,6 +184,7 @@ export function ImplementationPage() {
                   <li key={item}>{item}</li>
                 ))}
               </ul>
+              <StepShots n={step.n} />
             </section>
           ))}
         </div>
@@ -327,3 +341,122 @@ export function ImplementationPage() {
     </article>
   );
 }
+
+function Shot({
+  src,
+  alt,
+  caption,
+  sheet = false,
+}: {
+  src: string;
+  alt: string;
+  caption: ReactNode;
+  sheet?: boolean;
+}) {
+  return (
+    <figure className={sheet ? "shot is-sheet" : "shot"}>
+      <img src={src} alt={alt} />
+      <figcaption>{caption}</figcaption>
+    </figure>
+  );
+}
+
+function ShotRow({ children }: { children: ReactNode }) {
+  return <div className="shot-row pair">{children}</div>;
+}
+
+function StepShots({ n }: { n: string }) {
+  if (n.startsWith("1.")) {
+    return (
+      <>
+        <ShotRow>
+          <Shot
+            src="/impl/10-official-hub.png"
+            alt="Clerk desks hub: Register, Create, Design"
+            caption="Hub at /official. Voter records, results, and ballot-format desks."
+          />
+          <Shot
+            src="/impl/02-public-ack.png"
+            alt="ACK: You voted. We got it."
+            caption="Ordinary personal view on the web. A timestamp. Nothing else."
+          />
+        </ShotRow>
+        <ShotRow>
+          <Shot
+            src="/impl/ios-ack.png"
+            alt="iPhone Simulator ACK: You voted. We got it."
+            caption="iOS Simulator ACK. Same copy as the web. No contest list."
+          />
+          <Shot
+            src="/impl/ios-canary.png"
+            alt="iPhone Simulator canary view with recorded occupancy"
+            caption='Canary glass: "Greetings Patriot, thank you for volunteering to vote in public. Here is your ballot." Occupancy filled in. Ada Lovelace, parks Yes.'
+          />
+        </ShotRow>
+      </>
+    );
+  }
+  if (n.startsWith("2.")) {
+    return (
+      <Shot
+        src="/impl/11-official-create.png"
+        alt="Election definition desk with Mayor and parks contests"
+        caption="Create desk. Mayor, n-of-m write-in, and a parks measure. The results variation is on the form."
+      />
+    );
+  }
+  if (n.startsWith("3.")) {
+    return (
+      <ShotRow>
+        <Shot
+          src="/impl/09-official-ballot-viewport.png"
+          alt="Ballot design desk with live letter preview"
+          caption="Design desk. Format edges, portrait, optical marks, live letter face."
+        />
+        <Shot
+          sheet
+          src="/impl/ballot-sheet-web.png"
+          alt="Issued letter ballot with QR and fiducials"
+          caption={
+            <>
+              Issued letter. Square upper left, circle lower right, signed QR.{" "}
+              <a className="prose-link" href="https://twinforces.github.io/zte/shots/ballot-sheet.png">
+                Full 300 dpi
+              </a>
+              .
+            </>
+          }
+        />
+      </ShotRow>
+    );
+  }
+  if (n.startsWith("4.")) {
+    return (
+      <Shot
+        src="/impl/03-official-passkey.png"
+        alt="Registration desk pending RegisterVoter"
+        caption="Register desk. Name and residence. RegisterVoter still pending 1/3. The passkey placeholder is ?lab=1 only."
+      />
+    );
+  }
+  if (n.startsWith("6.")) {
+    return (
+      <Shot
+        src="/impl/06-official-roll.png"
+        alt="Registration desk lookup, correction, precinct mirror after cutoff"
+        caption="Register desk. Lookup with address, a correction as a new line, and the precinct mirror after the freeze."
+      />
+    );
+  }
+  if (n.startsWith("8.")) {
+    return (
+      <Shot
+        src="/impl/07-api-docs.png"
+        alt="OpenAPI for ZTE CQRS commands and queries"
+        caption="REST and JSON. Commands change facts. Queries never do. Generated from the contract, not a second dialect."
+      />
+    );
+  }
+  return null;
+}
+
