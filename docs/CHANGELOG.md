@@ -238,7 +238,7 @@ Why: The running software was being written twice.
 
 How: The nav item and the home link point there. /implementation redirects. The copied page and the copied stills are gone.
 
-Hash: pending this commit.
+Hash: 7931b71.
 
 
 

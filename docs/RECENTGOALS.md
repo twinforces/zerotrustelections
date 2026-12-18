@@ -14,4 +14,4 @@ Why: The zte pages keep moving. Copying them here meant updating both.
 
 How: Header and home go to https://twinforces.github.io/zte/. /implementation redirects.
 
-Hash: pending this commit.
+Hash: 7931b71.
