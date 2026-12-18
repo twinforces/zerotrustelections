@@ -8,10 +8,10 @@ Why: The design was one scrolling page, then the two flows needed diagrams. Clai
 
 How: TanStack Start app in this repo. Canonical source log is `src/content/receipts.ts`, rendered at `/receipts`. Profile mark is `public/grumpy.jpg`. Docs stay short on purpose.
 
-What: The implementation screenshots are on the page.
+What: Implementation is a link, not a second site.
 
-Why: The desks and the phone are the progress. Text was not enough.
+Why: The zte pages keep moving. Copying them here meant updating both.
 
-How: `/implementation#built`. Our nav. Their pairs.
+How: Header and home go to https://twinforces.github.io/zte/. /implementation redirects.
 
-Hash: 40ab78d.
+Hash: pending this commit.

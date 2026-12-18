@@ -100,9 +100,9 @@ export function HomePage() {
               >
                 The article, for everyone else
               </a>
-              <Link className="prose-link" to="/implementation">
+              <a className="prose-link" href="https://twinforces.github.io/zte/">
                 What is already running
-              </Link>
+              </a>
             </p>
           </div>
           <p className="mt-6 max-w-2xl text-pretty text-lg text-ink">

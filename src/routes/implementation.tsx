@@ -1,25 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { ImplementationPage } from "@/components/implementation-page";
-import { Shell } from "@/components/site-chrome";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/implementation")({
-  head: () => ({
-    meta: [
-      { title: "Implementation · Continuous Audit Election Infrastructure" },
-      {
-        name: "description",
-        content:
-          "What four weeks of zero-trust election software actually shipped, and what is stalled for lack of funds.",
-      },
-    ],
-  }),
-  component: ImplementationRoute,
+  beforeLoad: () => {
+    throw redirect({ href: "https://twinforces.github.io/zte/" });
+  },
 });
-
-function ImplementationRoute() {
-  return (
-    <Shell>
-      <ImplementationPage />
-    </Shell>
-  );
-}

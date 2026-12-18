@@ -5,12 +5,13 @@ const NAV = [
   { to: "/registration", label: "Registration" },
   { to: "/counting", label: "Counting" },
   { to: "/hardware", label: "Hardware" },
-  { to: "/implementation", label: "Implementation" },
   { to: "/attacks", label: "Attacks" },
   { to: "/red-team", label: "Red Team" },
   { to: "/glossary", label: "Glossary" },
   { to: "/receipts", label: "Receipts" },
 ] as const;
+
+const IMPL = "https://twinforces.github.io/zte/";
 
 export function SiteHeader() {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
@@ -26,22 +27,37 @@ export function SiteHeader() {
           </span>
         </Link>
         <nav aria-label="Sections" className="flex flex-wrap justify-end gap-x-3">
-          {NAV.map((item) => {
-            const active = pathname === item.to;
-            return (
-              <Link
-                key={item.to}
-                to={item.to}
-                className={`nav-link text-sm ${active ? "is-active" : ""}`}
-                aria-current={active ? "page" : undefined}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
+          {NAV.slice(0, 3).map((item) => (
+            <NavLink key={item.to} item={item} pathname={pathname} />
+          ))}
+          <a className="nav-link text-sm" href={IMPL}>
+            Implementation
+          </a>
+          {NAV.slice(3).map((item) => (
+            <NavLink key={item.to} item={item} pathname={pathname} />
+          ))}
         </nav>
       </div>
     </header>
+  );
+}
+
+function NavLink({
+  item,
+  pathname,
+}: {
+  item: (typeof NAV)[number];
+  pathname: string;
+}) {
+  const active = pathname === item.to;
+  return (
+    <Link
+      to={item.to}
+      className={`nav-link text-sm ${active ? "is-active" : ""}`}
+      aria-current={active ? "page" : undefined}
+    >
+      {item.label}
+    </Link>
   );
 }
 

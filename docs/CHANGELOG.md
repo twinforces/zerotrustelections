@@ -230,6 +230,17 @@ How: Twelve stills under public/impl. Our nav stays. Their figure treatment: whi
 
 Hash: 40ab78d.
 
+## 2026-12-18 link
+
+What: Implementation in the header goes to twinforces.github.io/zte.
+
+Why: The running software was being written twice.
+
+How: The nav item and the home link point there. /implementation redirects. The copied page and the copied stills are gone.
+
+Hash: pending this commit.
+
+
 
 
 
