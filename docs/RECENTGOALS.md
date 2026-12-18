@@ -14,4 +14,4 @@ Why: The progress and the price list changed. The old Apple and Google stall was
 
 How: `/implementation`. Built, why you care, what a check can buy.
 
-Hash: pending this commit.
+Hash: f9f67ad.

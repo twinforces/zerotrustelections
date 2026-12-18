@@ -218,7 +218,7 @@ Why: The leftover list is now time, a priced check, and things money cannot buy.
 
 How: Go and Rust carry the HTTP. iOS is Simulator stills. The check table is December 2026 street prices. The why-you-care section cites the July 2026 fact sheet and Pacioli.
 
-Hash: pending this commit.
+Hash: f9f67ad.
 
 
 
