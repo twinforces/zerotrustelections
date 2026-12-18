@@ -14,4 +14,4 @@ Why: The desks and the phone are the progress. Text was not enough.
 
 How: `/implementation#built`. Our nav. Their pairs.
 
-Hash: pending this commit.
+Hash: 40ab78d.

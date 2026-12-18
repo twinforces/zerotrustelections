@@ -228,7 +228,7 @@ Why: The running software is easier to believe when you can see the board, the A
 
 How: Twelve stills under public/impl. Our nav stays. Their figure treatment: white card, rounded, phone beside web, the letter kept narrow.
 
-Hash: pending this commit.
+Hash: 40ab78d.
 
 
 
