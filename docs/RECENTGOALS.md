@@ -8,10 +8,10 @@ Why: The design was one scrolling page, then the two flows needed diagrams. Clai
 
 How: TanStack Start app in this repo. Canonical source log is `src/content/receipts.ts`, rendered at `/receipts`. Profile mark is `public/grumpy.jpg`. Docs stay short on purpose.
 
-What: Implementation is a top-level page. Home leads with the Gringotts intro.
+What: Implementation follows the 17 December note.
 
-Why: The zte repo is running code, and the stalls are money. The lay article needed a link on the landing page.
+Why: The progress and the price list changed. The old Apple and Google stall was stale.
 
-How: `/implementation`. The article is linked from home.
+How: `/implementation`. Built, why you care, what a check can buy.
 
-Hash: 837e7b9.
+Hash: pending this commit.

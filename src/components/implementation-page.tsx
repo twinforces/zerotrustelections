@@ -4,10 +4,13 @@ import { CryptoFairy } from "@/components/crypto-fairy";
 
 const OFFER = "https://zero-trust-elections.grok.me";
 const CODE = "https://github.com/twinforces/zte";
+const LANG = "https://github.com/twinforces/zte#what-is-built-by-language";
 const NOTE = "https://twinforces.github.io/zte/implementation.html";
 const ARTICLE = "https://x.com/i/article/2124662040979537920";
 const PHOTOS = "https://x.com/GrumpyTechBro/status/2133315893736448461";
 const RED = "https://github.com/twinforces/zte/blob/main/docs/RED_TEAM.md";
+const FACT = "https://www.whitehouse.gov/releases/2026/07/the-white-house-government-transparency-task-force-fact-sheet/";
+const DROP = "https://www.whitehouse.gov/election-integrity/";
 
 const BUILT = [
   {
@@ -15,17 +18,17 @@ const BUILT = [
     items: [
       "A voter record needs three of five seats: government, two parties, civic, and auditor. One person cannot silently write the roll.",
       "Removal sets valid=false. The row stays. There is no hard-delete button.",
-      "The public board shows active count, removed count, and name frequencies the same day. No roll of names. No marks.",
-      "A voter lookup returns an ACK only: \"You voted. We got it.\" No contest list and no name on that screen.",
+      "The public board shows active count, removed count, and name frequencies the same day. No roll of names. No marks. The same board runs in the iOS Simulator. No App Store.",
+      "A voter lookup returns an ACK only: \"You voted. We got it.\" The iOS Simulator uses the same copy. No contest list.",
       "Officials can open a full record. Eligibility and aliveness queries do not return ballot content.",
-      "Walk-up canaries use a physical hourly envelope. Loading it publishes a rate, not which slip went to whom.",
+      "Walk-up canaries use a physical hourly envelope. The glass says: \"Greetings Patriot, thank you for volunteering to vote in public. Here is your ballot.\"",
     ],
   },
   {
     n: "2. Build candidates",
     items: [
       "Contests and options are clerk commands, not a 3-of-5 roll mutation.",
-      "A candidate line can carry an official emoji sequence. The jurisdiction publishes the allow-list. The software does not ship a blessed catalog.",
+      "A candidate line can carry an official emoji sequence. The jurisdiction publishes the allow-list.",
       "A write-in is an oval. The software crops the box. It does not read handwriting.",
       "A contest or option is soft-deleted the same way as a voter. The fact stays.",
     ],
@@ -34,36 +37,34 @@ const BUILT = [
     n: "3. Setup ballots",
     items: [
       "Contests are assigned to a precinct style. Local measures stay on the precincts that asked for them.",
-      "Races pack onto a letter sheet, then paginate. Empty sheets are waste.",
-      "The definition is published. A printed code and a signed QR are added when the sheet is issued.",
-      "The face previews as PNG or an AirPrint PDF. Sheet ids are random, not a timestamp.",
-      "A lab poison pack uses a cloned code and a bad signature, so a scanner shouts instead of inventing inventory.",
+      "Races pack onto a letter sheet, then paginate.",
+      "A printed code and a signed QR are added when the sheet is issued. Sheet ids are random.",
+      "The face previews as PNG or an AirPrint PDF. A lab poison pack uses a cloned code and a bad signature.",
     ],
   },
   {
     n: "4. Setup personnel",
     items: [
       "Five writer seats. Government is permanent. Withholding a required co-sign is an attack.",
-      "The rules call for FIPS 201 PIV cards. The demo console is a seat dropdown and a passkey labeled placeholder. Passkeys are not voter login.",
+      "The rules call for FIPS 201 PIV cards. The demo is a seat dropdown, and a passkey labeled placeholder, and only with ?lab=1. Passkeys are not voter login.",
       "Observers file reports. Those notes are not the total.",
-      "Officials get an ACK-only alert on disagreement and on a mulligan. A failed push does not unwind the ledger.",
+      "A failed alert does not unwind the ledger fact.",
     ],
   },
   {
     n: "5. Setup precinct hardware",
     items: [
       "Cameras, not tabulators. The driver returns a PNG, a device id, and a timestamp. If a box offers contest totals, do not call that URL.",
-      "Live twins speak eSCL, TWAIN Direct, and IPP Scan. The lab hopper can feed PNG files when there is no box.",
-      "Two physical scanners. Agreement is mark or no-mark, not pixels. Pair sheets by the QR after the shuffle.",
+      "Live twins speak eSCL, TWAIN Direct, and IPP Scan. Two physical scanners. Agreement is mark or no-mark, paired by the QR after the shuffle.",
       "Three occupancy counters, in C++, Go, and Rust. Each has its own classifier. Python is not a fourth silent voter.",
-      "A 6 to 12 bin collator is simulated. The shuffle is not an operator's notebook.",
+      "The mix is a hand riffle, about five cycles. That is the same idea as five cycles of a prime step from about 100 piles. A Martin Yale CL6 is a hand lever over six bins. An automatic collator is high four figures.",
     ],
   },
   {
     n: "6. Freeze rolls",
     items: [
       "The freeze cutoff is published. The public board shows the time.",
-      "Election-day check-in uses the frozen mirror. Later facts do not sneak onto that list.",
+      "Election-day check-in uses the frozen mirror.",
       "How many days before election day is a legislative knob, not a silent default.",
     ],
   },
@@ -71,10 +72,10 @@ const BUILT = [
     n: "7. Run election",
     items: [
       "The door log counts bodies, issued ballots, walk-aways, voids, held provisionals, and unused stock. A void is a log, not an extra vote.",
-      "Before the box leaves, check-ins, paper, and processed sheets have to agree. That is door, paper, and images. Not a scanner tape.",
-      "Two scans commit. Stray ink is an event. A duplicate code or a forged signature shouts.",
+      "Before the box leaves, check-ins, paper, and processed sheets have to agree.",
+      "Two scans commit. A duplicate code or a forged signature shouts.",
       "A canary is revealed only after the image is committed. Identified test ballots reveal on the same rule. Everyone subtracts the same pack.",
-      "Cleaned images are published. Counters start then, not after they have already agreed.",
+      "Cleaned images are published. Counters start then.",
     ],
   },
   {
@@ -82,55 +83,33 @@ const BUILT = [
     items: [
       "Each counter sees the same images in a different order. Three occupancy reports. Disagreement shouts. There is no average of cheats.",
       "Cast-vote and results hashes hang off the occupancy bits. Ordinary records have no voter id.",
-      "An occupied write-in goes to a pre-registered human list. Humans who split are a disagreement, not a software majority.",
+      "An occupied write-in is cropped for a human. Software does not read the handwriting.",
       "The risk-limiting audit uses a public seed and grows. A clerk cannot paste a record to win the comparison.",
       "A mulligan records a government decision. The software does not void a contest because a detector fired.",
     ],
   },
 ];
 
-const SHIPPED = [
-  ["$100 / month", "Grok Super. The rules, the attacks, then the code written against those rules."],
-  ["$0 license", "MIT. Anyone can copy it. There is no product to sell to people who like the old machine."],
-  ["$0 extra hardware", "A kitchen Epson for AirPrint and AirScan. Letter paper. Hands still shuffle. No vendor tabulator as ground truth."],
-  [
-    "Laptop time",
-    "Registration, capture, counting, and audit over REST and JSON. C++, Go, and Rust occupancy binaries. Camera twins. A web ACK board and an official console.",
-  ],
-  [
-    "Already owned",
-    "A metrics relay from the textbook warehouse, so a job that quits still gets a one-minute flush. That is not election magic.",
-  ],
+const TIME_LEFT = [
+  "Clerk desks are roughed in: register, create, and ballot design. A correction is still remove-plus-add. There is no UpdateVoter. More fields and polish remain.",
+  "The public board is the screenshots we have, or a page on the offer site. Phones still need HTTPS on a name we already own.",
+  "Point the live services at OpenSearch, Grafana, and Graylog once a sink box exists.",
+  "Kotlin is not started. Ship the iOS app. Check real writer keys once they exist. Mail ballots later.",
 ];
 
-const STALLED = [
-  [
-    "Hundreds of dollars",
-    "Apple Developer and the App Store. Google Play. Push so an official alert can leave the laptop. Paid vendor accounts. The architecture is not missing.",
-  ],
-  [
-    "Cloud bill, optional",
-    "Hosted Redis, OpenSearch, Graylog, and Tempo, if a county will not run this on its own machines. Null drivers already let a laptop show a dashboard without Docker.",
-  ],
-  [
-    "County money",
-    "Real PIV cards. A physical 6 to 12 bin collator instead of the simulator. Sheet-fed 300 dpi scanners at every precinct. Observers, seals, and dual custody. That is people, not a SKU.",
-  ],
-];
-
-const NOT_MONEY = [
-  [
-    "$0, time",
-    "Native phone ACK apps. The demo is web on purpose. A richer canary view that ordinary voters never get. Live Redis wiring. Checking PIV signatures instead of a seat dropdown. Mail ballots as the same buckets, later.",
-  ],
-  [
-    "Cannot buy",
-    "A legislature to set the freeze. A government decision to mulligan. Arresting a decoy-emoji shirt. Saving an election if one office owns the paper, the observers, and the door.",
-  ],
-  [
-    "$20M, refused",
-    "Hire a product org, wait for half the protocols to be invented, spend two years, then sell change to customers who profit from the old count. That was the 2020 path. It was not taken.",
-  ],
+const FUND: [string, string, string][] = [
+  ["Collator time", "ask", "One session on a real tower. A local print shop, and a maker in England, already asked. Measure a hand riffle. Not a CL6 on the desk."],
+  ["Load-test spot", "$12-25 / week", "One 16-32 GB AWS spot that hammers the API. Fine if it vanishes. A month left up is about $50-95. Not a ledger peer."],
+  ["Observer box", "$30-65 / week", "One 16-32 GB box that stays up: search, charts, and a job queue. Graylog can share it. A month is about $140-280."],
+  ["Fabric, always up", "$30-35 / week", "One 16 GB ledger VM. About $140 a month. The network still exists when the others vanish."],
+  ["Four AWS spots", "$45-65 / week", "Four 16 GB ledger VMs. Fine if they vanish and rejoin. A month is about $175-230."],
+  ["Seven AWS instances", "$125-170 / week", "The rows above, together. Two stay up. Five may vanish. About $540-745 a month if left up."],
+  ["Epson ES-590W", "$449.99", "100-sheet duplex feeder, to scan a shuffled pack and score the mix. The kitchen already has a glass platen."],
+  ["Second ES-590W", "$449.99", "Two scanners, so the pair can agree mark versus empty."],
+  ["Ten YubiKey 5 FIPS", "$880-1,200", "Writer tokens, two per seat. A CAC is issued, not sold."],
+  ["Hardware CA", "about $1,900", "Two hardware security modules: the key that mints those cards, plus a backup."],
+  ["Seven Linux PCs", "$2,950-5,300", "The same seven jobs, on a shelf, plus an 8-port KVM. They will not develop as fast as one Mac Studio."],
+  ["Mac Studio, max RAM", "$22,299-29,799", "512 GB unified memory, soldered. Buy it once. Daily development, and the same box if the fraud or DOT work is picked up."],
 ];
 
 export function ImplementationPage() {
@@ -139,7 +118,7 @@ export function ImplementationPage() {
       <PageIntro
         kicker="Implementation"
         title="We built the software. Paper is still the record."
-        lede="Four weeks ago this was rules and a red-team catalog. It is now running code: registration, ballots, scanners that only take pictures, three independent counters, canaries, and a public board that never shows marks. MIT. Give it away."
+        lede="Cybersecurity does not trust the operator. This treats the election office the same way. Ordinary ballots stay secret. Scanners produce images, not totals. Counting is a separate triple. Detection names the cheat and puts humans back in the room. MIT. Give it away."
       >
         <p className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm">
           <a className="prose-link" href={OFFER}>
@@ -147,6 +126,9 @@ export function ImplementationPage() {
           </a>
           <a className="prose-link" href={CODE}>
             github.com/twinforces/zte
+          </a>
+          <a className="prose-link" href={LANG}>
+            By language
           </a>
           <a className="prose-link" href={NOTE}>
             Source note
@@ -157,8 +139,8 @@ export function ImplementationPage() {
         </p>
         <nav className="page-jumps" aria-label="Implementation">
           <a href="#built">Built</a>
-          <a href="#shipped">What it cost</a>
-          <a href="#stalled">Stalled</a>
+          <a href="#why">Why you care</a>
+          <a href="#left">What is left</a>
           <a href="#break">Break it</a>
         </nav>
       </PageIntro>
@@ -167,7 +149,18 @@ export function ImplementationPage() {
         id="built"
         n="Running"
         title="Eight steps a county already knows."
-        lede="The office is treated as toxic by default. Ordinary ballots stay secret. Scanners produce images, not totals. Counting is a separate triple. Software names the cheat. A mulligan is a government decision."
+        lede={
+          <>
+            Load-bearing HTTP is Go and Rust, with the same feature set. Python is tests, the leftover
+            prototype, or the lab. Swift is Simulator stills, not an App Store app. Kotlin is not started.
+            The language tables are in the{" "}
+            <a className="prose-link" href={LANG}>
+              repo README
+            </a>
+            . The ledger lab is Hyperledger Fabric.
+            <CryptoFairy /> That plumbing is not the public offer.
+          </>
+        }
       >
         <div className="impl-steps">
           {BUILT.map((step) => (
@@ -184,29 +177,121 @@ export function ImplementationPage() {
       </FlowBlock>
 
       <FlowBlock
-        id="shipped"
-        n="What it cost"
-        title="A SuperGrok bill and a laptop. Not a $20M company."
-        lede={
-          <>
-            Organized by what it cost, not by git commit. The ledger lab uses Hyperledger Fabric.
-            <CryptoFairy /> That plumbing is not the public offer.
-          </>
-        }
+        id="why"
+        n="Why you care"
+        title="People cannot agree to a government they cannot check."
+        lede="In cybersecurity you do not trust the operator. You check. This uses that rule on the election office."
       >
-        <CostTable caption="What shipped" rows={SHIPPED} />
+        <div className="impl-prose">
+          <p>
+            The Intelligence Community's files say an adversary who has voter-registration data can change it
+            so people, or whole groups of people, never get to vote. That is the{" "}
+            <a className="prose-link" href={FACT}>
+              White House fact sheet, July 2026
+            </a>
+            , from the{" "}
+            <a className="prose-link" href={DROP}>
+              election-integrity drop
+            </a>
+            .
+          </p>
+          <p>
+            Track votes and voters with as much care as money. Venetian merchants were already writing every
+            change in ink. Luca Pacioli put the method in print in 1494. You do not erase a line. You write a
+            new one that explains it.
+          </p>
+          <p>
+            Today a voter takes it on faith that they are still on the list. Anyone should be able to see how
+            many people are on it, how many were removed, and whether a whole group of names vanished.
+          </p>
+          <p>
+            Scanning and counting used to be one black box. Split them and each job can be audited on its own:
+            a pile of paper into photographs, and those photographs into marks. How big each job is does not
+            matter.
+          </p>
+          <p>
+            Secrecy and auditing look like they fight. They do not need total secrecy. Yard signs and precinct
+            captains already exist. Use them so turning paper into a number is not owned by one office.
+          </p>
+          <p>
+            Freezing the list before election day already happens. The leftover problem is mostly the dead,
+            not the ineligible living. There are about ten times as many dead names as illegal ones. Offices
+            avoid the federal death and move lists because they do not want a living person to show up after
+            the list says they are dead. That is the Tom Sawyer problem. If those lists are public, and a
+            living person can see the mistake, cast a held ballot, and get put back on, offices will use the
+            lists.
+          </p>
+          <p>
+            The parts are ordinary: letter paper, a printer, scanners that already exist, a signed record
+            book, and a license that lets any company build a piece. The safety has to live in the rules,
+            because computers get hacked. There is no magic.
+          </p>
+        </div>
       </FlowBlock>
 
       <FlowBlock
-        id="stalled"
-        n="Stalled"
-        title="These are waiting on money."
-        lede="Not missing design. Paid accounts, an optional cloud bill, and the hardware and people a county has to buy."
+        id="left"
+        n="What is left"
+        title="Clerk screens are time. Hardware is a check."
+        lede="Street prices, December 2026, in dollars. Apple Developer and Google Play already exist."
       >
-        <CostTable caption="Stalled for lack of funds" rows={STALLED} />
-        <h3 className="mt-10 font-serif text-2xl font-medium text-ink">Not stalled for money</h3>
-        <p className="fan-caption">Time, things no budget can buy, and a path that was refused.</p>
-        <CostTable caption="Not a funding stall" rows={NOT_MONEY} />
+        <h3 className="font-serif text-2xl font-medium text-ink">Time. No check required.</h3>
+        <ul className="rule-list">
+          {TIME_LEFT.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+        <h3 className="mt-10 font-serif text-2xl font-medium text-ink">What a check can buy</h3>
+        <p className="fan-caption">Cheapest first. Pick a row.</p>
+        <div className="cost-wrap">
+          <table className="cost-table">
+            <caption className="sr-only">What a check can buy</caption>
+            <thead>
+              <tr>
+                <th scope="col">Fund this</th>
+                <th scope="col">Price</th>
+                <th scope="col">What you get</th>
+              </tr>
+            </thead>
+            <tbody>
+              {FUND.map(([name, price, what]) => (
+                <tr key={name}>
+                  <th scope="row">{name}</th>
+                  <td>{price}</td>
+                  <td>{what}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="fan-caption">
+          Street prices:{" "}
+          <a className="prose-link" href="https://www.apple.com/shop/buy-mac/mac-studio">
+            Apple
+          </a>
+          ,{" "}
+          <a className="prose-link" href="https://epson.com/For-Home/Scanners/Document-Scanners/WorkForce-ES-590W-Wireless-Desktop-Color-Duplex-Document-Scanner/p/B11B288202">
+            Epson
+          </a>
+          ,{" "}
+          <a className="prose-link" href="https://www.yubico.com/store/yubikey-5-fips-140-3-series/">
+            Yubico
+          </a>
+          ,{" "}
+          <a className="prose-link" href="https://www.doit.com/compute/compute/aws/us-east-1/m6i.xlarge">
+            AWS
+          </a>
+          . A{" "}
+          <a className="prose-link" href="https://www.yubico.com/product/yubihsm-2-fips-140-3/">
+            YubiHSM 2 FIPS
+          </a>{" "}
+          is the hardware CA, two of them.
+        </p>
+        <h3 className="mt-10 font-serif text-2xl font-medium text-ink">A check cannot buy</h3>
+        <ul className="rule-list">
+          <li>A freeze-cutoff law. A government decision to re-run a race.</li>
+          <li>A CAC. Observers who actually watch the door.</li>
+        </ul>
       </FlowBlock>
 
       <FlowBlock
@@ -240,29 +325,5 @@ export function ImplementationPage() {
         </p>
       </FlowBlock>
     </article>
-  );
-}
-
-function CostTable({ caption, rows }: { caption: string; rows: string[][] }) {
-  return (
-    <div className="cost-wrap">
-      <table className="cost-table">
-        <caption className="sr-only">{caption}</caption>
-        <thead>
-          <tr>
-            <th scope="col">Cost</th>
-            <th scope="col">{caption}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map(([cost, what]) => (
-            <tr key={cost}>
-              <th scope="row">{cost}</th>
-              <td>{what}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
   );
 }

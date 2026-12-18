@@ -210,6 +210,17 @@ How: Built steps, what it cost, and what is stalled for money, from the 16 Decem
 
 Hash: 837e7b9.
 
+## 2026-12-17 implementation
+
+What: Implementation matches the updated note. Apple and Google are no longer the stall.
+
+Why: The leftover list is now time, a priced check, and things money cannot buy.
+
+How: Go and Rust carry the HTTP. iOS is Simulator stills. The check table is December 2026 street prices. The why-you-care section cites the July 2026 fact sheet and Pacioli.
+
+Hash: pending this commit.
+
+
 
 
 

@@ -1008,6 +1008,13 @@
   gap: 1.75rem;
 }
 
+.impl-prose {
+  display: grid;
+  gap: 1rem;
+  max-width: 42rem;
+  color: var(--color-muted);
+}
+
 .cost-wrap {
   margin-top: 1.25rem;
   overflow-x: auto;
